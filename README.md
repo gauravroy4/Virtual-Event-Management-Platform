@@ -86,54 +86,73 @@ virtual-event-backend/
 ```
 ---
 
-## ⚙️ Setup Instructions
+# ⚙️ Setup Instructions
 
-1. **Clone the repository**  
-   ```bash
-   git clone <repository-url>
-Navigate to the project directory
+## 1️⃣ Clone the repository
+```bash
+git clone <repository-url>
+```
 
-
+## 2️⃣ Navigate to the project directory
+```bash
 cd virtual-event-backend
-Install dependencies
+```
 
+## 3️⃣ Install dependencies
+```bash
 npm install
-Create a .env file in the root directory with the following variables:
+```
 
+## 4️⃣ Create a `.env` file in the root directory with the following variables:
+```env
 PORT=5000
 JWT_SECRET=your_jwt_secret
 DB_URI=mongodb://localhost:27017/virtual-event
-Run the application
+```
 
-Development mode:
+## 5️⃣ Run the application
+
+### Development mode:
+```bash
 npm run dev
+```
 
-Production mode:
-
-
+### Production mode:
+```bash
 npm start
-📌 API Endpoints
-User Routes
-Method	Endpoint	Description	Auth Required
-POST	/register	Register a new user	❌ No
-POST	/login	Authenticate a user	❌ No
-GET	/profile	Get user profile	✅ Yes
+```
 
-Event Routes
-Method	Endpoint	Description	Auth Required
-GET	/events	Retrieve all events	✅ Yes
-POST	/events	Create a new event	✅ Yes
-PUT	/events/:id	Update an existing event	✅ Yes
-DELETE	/events/:id	Delete an event	✅ Yes
+---
 
-Participant Routes
-Method	Endpoint	Description	Auth Required
-POST	/events/:id/register	Register a participant for an event	✅ Yes
-GET	/events/:id/participants	Get participants of an event	✅ Yes
+# 📌 API Endpoints
 
-📚 Usage Examples
-Register a new user
+## **User Routes**
+| Method | Endpoint       | Description            | Auth Required |
+|--------|---------------|------------------------|--------------|
+| POST   | `/register`   | Register a new user    | ❌ No         |
+| POST   | `/login`      | Authenticate a user    | ❌ No         |
+| GET    | `/profile`    | Get user profile       | ✅ Yes        |
 
+## **Event Routes**
+| Method | Endpoint       | Description              | Auth Required |
+|--------|---------------|--------------------------|--------------|
+| GET    | `/events`     | Retrieve all events      | ✅ Yes        |
+| POST   | `/events`     | Create a new event       | ✅ Yes        |
+| PUT    | `/events/:id` | Update an existing event | ✅ Yes        |
+| DELETE | `/events/:id` | Delete an event          | ✅ Yes        |
+
+## **Participant Routes**
+| Method | Endpoint                       | Description                       | Auth Required |
+|--------|---------------------------------|-----------------------------------|--------------|
+| POST   | `/events/:id/register`         | Register a participant for event | ✅ Yes        |
+| GET    | `/events/:id/participants`     | Get participants of an event     | ✅ Yes        |
+
+---
+
+# 📚 Usage Examples
+
+### **Register a new user**
+```http
 POST /register
 Content-Type: application/json
 
@@ -142,10 +161,10 @@ Content-Type: application/json
   "email": "john@example.com",
   "password": "securePassword123"
 }
+```
 
-
-Login
-
+### **Login**
+```http
 POST /login
 Content-Type: application/json
 
@@ -153,10 +172,10 @@ Content-Type: application/json
   "email": "john@example.com",
   "password": "securePassword123"
 }
+```
 
-
-Create an event
-
+### **Create an event**
+```http
 POST /events
 Authorization: Bearer <your_token>
 Content-Type: application/json
@@ -166,13 +185,23 @@ Content-Type: application/json
   "description": "A virtual tech conference",
   "date": "2025-08-20"
 }
+```
 
-🧪 Running Tests
-Run all tests:
+---
+
+# 🧪 Running Tests
+
+### Run all tests:
+```bash
 npm test
+```
 
-Run in watch mode:
+### Run in watch mode:
+```bash
 npm run test:watch
+```
 
-Run with coverage:
+### Run with coverage:
+```bash
 npm run test:coverage
+```
