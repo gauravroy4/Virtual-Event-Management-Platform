@@ -39,7 +39,7 @@ The backend is built with **Node.js** and **Express**, uses **JWT** for secure a
 - **Jest** — Unit testing
 
 ---
-
+```
 ## 📂 Project Structure
 virtual-event-backend/
 ├── src/
@@ -83,7 +83,7 @@ virtual-event-backend/
 ├── jest.config.js
 ├── package.json
 └── README.md
-
+```
 ---
 
 ## ⚙️ Setup Instructions
